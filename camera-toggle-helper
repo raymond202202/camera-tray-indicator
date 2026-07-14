@@ -1,0 +1,27 @@
+#!/bin/bash
+# 摄像头开关辅助脚本 — 由 pkexec 调用
+# 用法: camera-toggle-helper on|off|status
+# 适用于联想笔记本 (ideapad_laptop / VPC2004 camera_power)
+# 注意: camera_power sysfs 路径因笔记本型号而异
+
+CAM_POWER="/sys/devices/pci0000:00/0000:00:14.3/PNP0C09:00/VPC2004:00/camera_power"
+
+case "$1" in
+    off)
+        echo 0 > "$CAM_POWER" 2>/dev/null && echo "摄像头已关闭" || echo "关闭失败"
+        ;;
+    on)
+        echo 1 > "$CAM_POWER" 2>/dev/null && echo "摄像头已开启" || echo "开启失败"
+        ;;
+    status)
+        if [ -e /dev/video0 ]; then
+            echo "enabled"
+        else
+            echo "disabled"
+        fi
+        ;;
+    *)
+        echo "用法: $0 on|off|status"
+        exit 1
+        ;;
+esac

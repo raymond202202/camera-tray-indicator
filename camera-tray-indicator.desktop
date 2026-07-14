@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=摄像头指示器
+Name[en]=Camera Indicator
+Comment=任务栏摄像头状态指示器，支持一键开关
+Exec=$HOME/.local/bin/camera-tray-indicator.py
+Icon=camera-web
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+Categories=Utility;
