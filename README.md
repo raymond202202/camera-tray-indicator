@@ -1,5 +1,3 @@
-This project was created with assistance from the AI agent Hermes. Human review and additional development were performed by the repository maintainer.
-
 # 摄像头托盘指示器 (Camera Tray Indicator)
 
 KDE Plasma 6 系统托盘中的摄像头状态指示器，支持一键开关摄像头。
@@ -101,7 +99,7 @@ install -Dm644 camera-tray-indicator.desktop ~/.config/autostart/camera-tray-ind
 > **注意**：首次启动时，如果 `camera_power` sysfs 被意外设为 `0`，摄像头会消失。执行以下命令恢复：
 > ```bash
 > echo 1 | sudo tee /sys/devices/pci0000:00/0000:00:14.3/PNP0C09:00/VPC2004:00/camera_power
-> > ```
+> ```
 
 ## 隐私与安全
 
@@ -147,3 +145,30 @@ rm ~/.config/autostart/camera-tray-indicator.desktop
 ## License
 
 MIT
+
+
+---
+
+## 📷 Camera Tray Indicator (English)
+
+A KDE Plasma 6 system tray indicator that monitors camera status and provides one-click camera toggle.
+
+**Features:**
+- **System Tray Icon** — Real-time camera status in KDE taskbar
+- **Status Visualization**: 🟢 Standby / 🔴 In Use / ⚫ Powered Off
+- **One-Click Toggle** — Physical power-level camera on/off from right-click menu
+- **Real-time Detection** — Checks `/dev/video0` existence + `fuser` occupancy every 2 seconds
+
+**Requirements:** Linux + KDE Plasma 6 (Wayland), Lenovo laptop with VPC2004 ACPI device
+
+**Dependencies:** PyQt6, psmisc (fuser), polkit (pkexec)
+
+---
+
+## 🤖 AI 辅助声明
+
+本项目由 AI 智能体（Hermes Agent by Nous Research）辅助开发。从需求分析、驱动程序适配到 PyQt6 UI 设计与文档撰写均由 AI 在人类指导下完成。人工负责需求提出、代码审查和最终发布。
+
+## 🤖 AI Assistance Declaration
+
+This project was developed with assistance from an AI agent (Hermes Agent by Nous Research). From requirements analysis and driver adaptation to PyQt6 UI design and documentation, all work was done by AI under human guidance. Human contributors were responsible for requirements definition, code review, and final release.
