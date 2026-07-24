@@ -1,3 +1,5 @@
+This project was created with assistance from the AI agent Hermes. Human review and additional development were performed by the repository maintainer.
+
 # 摄像头托盘指示器 (Camera Tray Indicator)
 
 KDE Plasma 6 系统托盘中的摄像头状态指示器，支持一键开关摄像头。
@@ -99,7 +101,7 @@ install -Dm644 camera-tray-indicator.desktop ~/.config/autostart/camera-tray-ind
 > **注意**：首次启动时，如果 `camera_power` sysfs 被意外设为 `0`，摄像头会消失。执行以下命令恢复：
 > ```bash
 > echo 1 | sudo tee /sys/devices/pci0000:00/0000:00:14.3/PNP0C09:00/VPC2004:00/camera_power
-> ```
+> > ```
 
 ## 隐私与安全
 
